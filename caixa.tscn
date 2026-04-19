@@ -1,0 +1,84 @@
+[gd_scene load_steps=8 format=3 uid="uid://cdcx3vcygifj1"]
+
+[ext_resource type="Texture2D" uid="uid://csb840erls00q" path="res://NPC.png" id="1_htcy5"]
+[ext_resource type="Texture2D" uid="uid://dpq13ctj73ut6" path="res://TERRA.png" id="2_tpuep"]
+
+[sub_resource type="GDScript" id="GDScript_tpuep"]
+script/source = "extends CharacterBody2D
+
+
+const SPEED = 300.0
+const JUMP_VELOCITY = -400.0
+
+
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	# Handle jump.
+	if Input.is_action_just_pressed(\"ui_accept\") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+	# Get the input direction and handle the movement/deceleration.
+	# As good practice, you should replace UI actions with custom gameplay actions.
+	var direction := Input.get_axis(\"ui_left\", \"ui_right\")
+	if direction:
+		velocity.x = direction * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+
+	move_and_slide()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_htcy5"]
+size = Vector2(135, 143)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7hun5"]
+size = Vector2(150, 11)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tpuep"]
+size = Vector2(588, 53)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lk50m"]
+size = Vector2(552, 54)
+
+[node name="Caixa" type="Node2D"]
+position = Vector2(107, 103)
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+script = SubResource("GDScript_tpuep")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+texture = ExtResource("1_htcy5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+position = Vector2(1.5, 17.5)
+shape = SubResource("RectangleShape2D_htcy5")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="CharacterBody2D"]
+position = Vector2(0, -50.5)
+shape = SubResource("RectangleShape2D_7hun5")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+position = Vector2(193.99998, 370.5)
+scale = Vector2(0.9235569, 0.24774769)
+texture = ExtResource("2_tpuep")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(194, 371.5)
+shape = SubResource("RectangleShape2D_tpuep")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(46, 70)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2"]
+position = Vector2(718.5, 356.5)
+scale = Vector2(0.8658347, 0.24774769)
+texture = ExtResource("2_tpuep")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(718, 356)
+shape = SubResource("RectangleShape2D_lk50m")

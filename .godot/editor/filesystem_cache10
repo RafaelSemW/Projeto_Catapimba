@@ -1,0 +1,7 @@
+63f7b34db8d8cdea90c76aacccf841ec
+::res://::1776627789
+caixa.tscn::PackedScene::4988984254050135168::1761517948::0::1::::<><><>0<>0<><>::uid://csb840erls00q::::res://NPC.png<>uid://dpq13ctj73ut6::::res://TERRA.png
+character_body_2d.gd::GDScript::7548858286595996201::1761513413::0::1::::<>CharacterBody2D<><>0<>0<><>::
+icon.svg::CompressedTexture2D::4041039482295840862::1760243601::1760243612::1::::<><><>0<>0<>85ffd1379027ca09b1b7825ae14eb6d3<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+NPC.png::CompressedTexture2D::6040361699460190502::1761513304::1761513339::1::::<><><>0<>0<>e174f4b7fe7ba56f423652b001bcb233<>res://.godot/imported/NPC.png-fd46a2f37120c360e1f6bcb88dab6b32.ctex::
+TERRA.png::CompressedTexture2D::8246753528606800565::1761513833::1761514179::1::::<><><>0<>0<>8f7a5e18f80d3fd44b74885303eb0d9f<>res://.godot/imported/TERRA.png-b2a74b69f2446ca42f6d8ba847a5dd0a.ctex::
